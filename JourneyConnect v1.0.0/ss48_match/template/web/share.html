@@ -1,0 +1,149 @@
+{template 'public/header'}
+{template 'public/comhead'}
+
+
+{if $op == 'share'}
+<div class="main">
+	<div class="panel panel-info">
+		<div class="panel-heading">筛选</div>
+		<div class="panel-body">
+			<form action="{php echo $this->createWebUrl('zhuli', array('op'=>'toupiao'));}" method="get" class="form-horizontal" role="form">
+				<input type="hidden" name="c" value="{$_GPC['c']}">
+				<input type="hidden" name="a" value="{$_GPC['a']}">
+				<input type="hidden" name="do" value="{$_GPC['do']}">
+				<input type="hidden" name="m" value="{$_GPC['m']}">
+				<input type="hidden" name="op" value="{$op}">
+					<div class="form-group">
+						<label class="col-xs-12 col-sm-2 col-md-2 col-lg-1 control-label">关键字</label>
+						<div class="col-xs-12 col-sm-8 col-md-8 col-lg-6">
+							<input class="form-control" name="title" id="title" type="text" value="{$_GPC['title']}" placeholder="用户名/姓名/电话号码">
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="col-xs-12 col-sm-2 col-md-2 col-lg-1 control-label">状态</label>
+						<div class="col-xs-12 col-sm-8 col-md-8 col-lg-6">
+							<select id="state" name="state" class="form-control" >
+								<option value="">请选择</option>
+								<option value="1" {if intval($_GPC['state']) == 1}selected="selected"{/if}>未审核</option>
+								<option value="2" {if intval($_GPC['state']) == 2}selected="selected"{/if}>已审核</option>
+							</select>
+						</div>
+					</div>
+					<div class="form-group">
+						
+						<div class="col-xs-12 col-sm-2 col-md-1 col-lg-1">
+							<button class="btn btn-default"><i class="fa fa-search"></i> 搜索</button>
+						</div>
+					</div>
+				</form>
+			</div>
+		</div>
+	<form action="" method="post" class="form-horizontal form" id="form">
+		<div class="panel panel-default">
+			<div class="panel-heading">分享列表 </div>
+			<div class="panel-body">
+				<div class="table-responsive panel-body">
+					<table class="table table-hover" style="min-width: 300px;">
+						<thead class="navbar-inner">
+							<tr>
+								<th style="width:120px;">id</th>
+								<th style="width:120px;">用户</th>
+								<th style="width:180px;">标题</th>
+								<th style="width:180px;">图片</th>
+								<th style="width:280px;">内容</th>
+								<th style="width:180px;">新增时间</th>
+								<th style="width:180px;">作者</th>
+								<th style="width:180px;">分类</th>
+								<th style="width:180px;">摄影师</th>
+								<th style="width:160px;">点击率</th>
+								<th style="width:160px;">转发人数</th>
+								<th style="width:180px;">操作</th>
+								
+								<th></th>
+							</tr>
+						</thead>
+						<tbody>
+							{loop $list  $key $item}
+							<tr>
+								<td>{$item['id']}</td>
+								<td class="text-left" style="width:360px">
+									
+									{$item['nickname']}
+								</td>
+                           		<td class="text-left" style="width:360px">
+									
+									{$item['title']}
+								</td>
+								
+								<td class="text-left" style="width:160px">
+									
+									<img alt="" src="{$item['cover']}" width="100" height="80">
+								</td>
+								<td class="text-left" style="width:2800px">
+									{$item[content]}
+								</td>
+								
+								
+                                <td style="width:360px">
+									{php echo date('Y-m-d H:i:s' , $item['addtime'])} 
+								</td>
+								<td class="text-left" style="width:160px">
+									{$item['author']}
+								</td>
+								<td class="text-left" style="width:160px">
+									{$item['types']}
+								</td>
+								<td class="text-left" style="width:160px">
+									{$item['sheying']} 
+								</td>
+								<td class="text-left" style="width:160px">
+									{$item['view']} 
+								</td>
+								<td class="text-left" style="width:160px">
+									{$item['tnums']} 
+								</td>
+								<td class="text-left" style="width:360px">
+									
+									
+									<a href="{php echo $this->createWebUrl('zhuli', array('op'=>'sharedel', 'id'=>$item['id']));}" onclick="if(!confirm('确定删除?')) return false;" class="btn btn-default">删除</a>
+									{if $item['state'] == 1}
+									<br>
+									<a href="{php echo $this->createWebUrl('zhuli', array('op'=>'shareauth', 'id'=>$item['id'],'state' => 2));}"  class="btn btn-default">通过审核</a>
+									{/if}
+									{if $item['state'] == 2}
+									<br>
+									<a href="{php echo $this->createWebUrl('zhuli', array('op'=>'shareauth', 'id'=>$item['id'],'state' => 1));}"  class="btn btn-default">取消审核</a>
+									{/if}
+								</td>
+								
+								
+							</tr>
+							{/loop}
+							{if empty($list )}
+							<tr>
+								<td colspan="4">
+									暂无记录
+								</td>
+							</tr>
+							{/if}
+						</tbody>
+					</table>
+					{$pager}
+				</div>
+			</div>
+		</div>
+	</form>
+</div>
+
+
+{/if} 
+
+<script type="text/javascript">
+$(document).ready(function(){
+	$("#frame-2").show();
+	$("#yframe-2").addClass("wyactive");
+	$("#show1").hide();
+});
+
+</script>
+{template 'public/footer'}

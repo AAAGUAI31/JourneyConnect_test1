@@ -1,0 +1,2 @@
+<?php
+ defined('IN_IA') or exit('Access Denied'); class Ss48_matchModule extends WeModule { public function welcomeDisplay() { goto IZ_Nf; URRIL: Header('Location: ' . $url); goto pN4LA; IZ_Nf: global $_GPC, $_W; goto JJ9Y5; JJ9Y5: $url = $this->createWebUrl('setup', array("dos" => "index", "dos" => "about")); goto URRIL; pN4LA: } } ?>

@@ -1,0 +1,326 @@
+{template 'public/header'}
+{template 'public/comhead'}
+
+
+
+{if $op == 'display'}
+<div class="main" >
+	<form action="{php echo $this->createWebUrl('setup', array('op'=>'display','dos' => $dos));}" method="post" class="form-horizontal form" id="form">
+		<div class="panel panel-default">
+			<div class="panel-heading">当前位置：系统设置 </div>
+			<div class="panel-body">
+				
+				{if $dos == 'fred'}
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label" style="display:none">首页是否启用异性</label>
+					<div class="col-xs-12 col-sm-4">
+						<select id="sexs" name="set[sexs]" class="form-control" >
+								<option value="">请选择</option>
+								<option value="1" {if intval($row['sexs']) == 1}selected="selected"{/if}>开启</option>
+								<option value="2" {if intval($row['sexs']) == 2}selected="selected"{/if}>关闭</option>
+							</select>
+					</div>
+					<label class="control-label"></label>
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">1元等于多少金币</label>
+					<div class="col-xs-12 col-sm-4">
+						<input type="text" name="set[jinbi]" class="form-control" value="{$row['jinbi']}" />
+					</div>
+					<label class="control-label"> 单位个</label>
+					
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">1元等于多少钥匙</label>
+					<div class="col-xs-12 col-sm-4">
+						<input type="text" name="set[yaoshi]" class="form-control" value="{$row['yaoshi']}" />
+					</div>
+					<label class="control-label"> 单位把</label>
+					
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">查看联系方式需要多少把钥匙</label>
+					<div class="col-xs-12 col-sm-4">
+						<input type="text" name="set[viewlink]" class="form-control" value="{$row['viewlink']}" />
+					</div>
+					<label class="control-label"> 单位把</label>
+					
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">红娘微信号</label>
+					<div class="col-xs-12 col-sm-4">
+						<input type="text" name="set[wechatNum]" class="form-control" value="{$row['wechatNum']}" />
+					</div>
+					<label class="control-label"></label>
+					
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">充值会员设置</label>
+					<div class="col-xs-12 col-sm-4">
+						<textarea style="height:120px;"  name="set[chongzhi1]" placeholder="" class="form-control description" cols="60">{$row['chongzhi1']}</textarea> 
+					</div>
+					<label class="control-label">设置参考：<br>
+					黄金会员(3个月) 日均 2.4 元,送60金币 送 20 沟通钥匙,218(充值费用),60(赠送金币),20(赠送钥匙),3(购买月数)<br>
+					铂金会员(6个月) 日均 2.0 元,送90金币 送 30 沟通钥匙,368(充值费用),90(赠送金币),30(赠送钥匙),6(购买月数)<br>
+					钻石会员(一年) 日均 1.6元,送180金币 送 40 沟通钥匙,598(充值费用),180(赠送金币),40(赠送钥匙),12(购买月数)<br>
+					</label>
+					
+				</div>
+					<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">充值金币设置</label>
+					<div class="col-xs-12 col-sm-4">
+						<textarea style="height:120px;"  name="set[chongzhi2]" placeholder="" class="form-control description" cols="60">{$row['chongzhi2']}</textarea> 
+					</div>
+					<label class="control-label">设置参考：<br>
+					6元62个金币,6(充值费用),62(充值金币)<br>
+					20元252个金币,20(充值费用),252(充值金币)<br>
+					49元520个金币,49(充值费用),520(充值金币)<br>
+					</label>
+					
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">发现广告栏提示</label>
+					<div class="col-xs-12 col-sm-4">
+						<textarea style="height:120px;"  name="set[fidass]" placeholder="" class="form-control description" cols="60">{$row['fidass']}</textarea> 
+					</div>
+					<label class="control-label">多个用 , 区分 例如：恭喜 15854 与2541 结伴成功,恭喜 2854 与511 结伴成功,恭喜 6854 与521 结伴成功</label>
+					
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">宗教信仰设置</label>
+					<div class="col-xs-12 col-sm-4">
+						<textarea style="height:120px;"  name="set[xinyang]" placeholder="" class="form-control description" cols="60">{$row['xinyang']}</textarea> 
+					</div>
+					<label class="control-label">多个用 , 区分 例如：佛教,基督教,伊斯兰教</label>
+					
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">欢迎页面背景图片</label>
+					<div class="col-xs-12 col-sm-4">
+						{php echo tpl_form_field_image('set[startimg]', $row['startimg']);}
+					</div>
+					<label class="control-label">建议尺寸  535*948</label>
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">红娘背景图片</label>
+					<div class="col-xs-12 col-sm-4">
+						{php echo tpl_form_field_image('set[bg1]', $row['bg1']);}
+					</div>
+					<label class="control-label">建议尺寸  535*948</label>
+				</div>
+				{/if}
+				{if $dos == 'tid'}
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">群发模板通知id</label>
+					<div class="col-xs-12 col-sm-4">
+						<input type="text" name="set[tid1]" class="form-control" value="{$row['tid1']}" />
+					</div>
+					<label class="control-label">选择  微信模板id  AT1424  ，选择：邀请对象、温馨提示、到达时间 作为关键词</label>
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">访客留言通知id</label>
+					<div class="col-xs-12 col-sm-4">
+						<input type="text" name="set[tid3]" class="form-control" value="{$row['tid3']}" />
+					</div>
+					<label class="control-label">选择    微信模板id  AT0782 留言通知	 咨询人、咨询内容、咨询时间  作为关键词</label>
+				</div>
+				{/if}
+				
+				
+				{if $dos == 'about'}
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">系统名称</label>
+					<div class="col-xs-12 col-sm-4">
+						<input type="text" name="set[sname]" class="form-control" value="{$row['sname']}" />
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">关键词</label>
+					<div class="col-xs-12 col-sm-4">
+						<input type="text" name="set[keyw]" class="form-control" value="{php echo $row['keyw'] ? $row['keyw'] : '交友'}" />
+					</div>
+					<label class="control-label">交友/相亲    关键词</label>
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">服务条款</label>
+					<div class="col-xs-12 col-sm-4">
+						{php echo tpl_ueditor('set[about]' , $row['about']);} 
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">认证注意事项</label>
+					<div class="col-xs-12 col-sm-4">
+						{php echo tpl_ueditor('set[zhuyishix]' , $row['zhuyishix']);} 
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">认证照片要求</label>
+					<div class="col-xs-12 col-sm-4">
+						{php echo tpl_ueditor('set[zhaopian]' , $row['zhaopian']);} 
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">咨询热线</label>
+					<div class="col-xs-12 col-sm-4">
+						<input type="text" name="set[tel]" class="form-control" value="{$row['tel']}" />
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">微信客服</label>
+					<div class="col-xs-12 col-sm-4">
+						<input type="text" name="set[wx_service]" class="form-control" value="{$row['wx_service']}" />
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">官方网站</label>
+					<div class="col-xs-12 col-sm-4">
+						<input type="text" name="set[url1]" class="form-control" value="{$row['url1']}" />
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">公众号</label>
+					<div class="col-xs-12 col-sm-4">
+						<input type="text" name="set[wx_account]" class="form-control" value="{$row['wx_account']}" />
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">公司介绍</label>
+					<div class="col-xs-12 col-sm-4">
+						{php echo tpl_ueditor('set[content]' , $row['content']);} 
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">小程序二维码</label>
+					<div class="col-xs-12 col-sm-4">
+						{php echo tpl_form_field_image('set[wxapp_code]', $row['wxapp_code']);}
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">公众号关注二维码</label>
+					<div class="col-xs-12 col-sm-4">
+						{php echo tpl_form_field_image('set[gzh]', $row['gzh']);}
+					</div>
+				</div>
+				
+				<div class="form-group" style="display:none">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">一级地区</label>
+					<div class="col-xs-12 col-sm-4">
+						<input type="text" name="set[prov]" class="form-control" value="{$row['prov']}" />
+					</div>
+				</div>
+				<div class="form-group" style="display:none">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">二级地区</label>
+					<div class="col-xs-12 col-sm-4">
+						<input type="text" name="set[citys]" class="form-control" value="{$row['citys']}" />
+					</div>
+					<label class="control-label">二级地区 用, 区分  例如：黄冈,通州</label>
+				</div>
+				{/if}
+				{if $dos == 'share'}		
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">分享转发标题</label>
+					<div class="col-xs-12 col-sm-4">
+						<input type="text" name="set[sharetitle]" class="form-control" value="{$row['sharetitle']}" />
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">分享转发内容</label>
+					<div class="col-xs-12 col-sm-4">
+						<input type="text" name="set[sharedesc]" class="form-control" value="{$row['sharedesc']}" />
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">分享转发logo</label>
+					<div class="col-xs-12 col-sm-4">
+						{php echo tpl_form_field_image('set[sharelogo]', $row['sharelogo']);}
+					</div>
+				</div>
+				{/if}
+				{if $dos == 'cop'}
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">版权设置</label>
+					<div class="col-xs-12 col-sm-4">
+						<input type="text" name="set[cop]" class="form-control" value="{$row['cop']}" />
+					</div>
+				</div>
+				{/if}
+				{if $dos == 'zhu'}
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">首页广告主设置</label>
+					<div class="col-xs-12 col-sm-4">
+						<input type="text" name="set[zhu]" class="form-control" value="{$row['zhu']}" />
+					</div>
+					<label class="control-label">请填写广告主代码</label>
+				</div>
+				{/if}
+				{if $dos == 'pay'}
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">小程序支付商户号</label>
+					<div class="col-xs-12 col-sm-4">
+						<input type="text" name="set[mchid]" class="form-control" value="{$row['mchid']}" />
+					</div>
+					<label class="control-label"></label>
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">小程序appid</label>
+					<div class="col-xs-12 col-sm-4">
+						<input type="text" name="set[mch_appid]" class="form-control" value="{$row['mch_appid']}" />
+					</div>
+					<label class="control-label"></label>
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">程序支付Api密钥</label>
+					<div class="col-xs-12 col-sm-4">
+						<input type="text" name="set[wxkey]" class="form-control" value="{$row['wxkey']}" />
+					</div>
+					<label class="control-label">请输入微信支付商户后台32位API密钥</label>
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">微信支付apiclient_cert.pem</label>
+					<div class="col-xs-12 col-sm-4">
+						<textarea style="height:220px;"  name="apiclient_cert" placeholder="为保证安全性, 不显示证书内容. 若要修改, 请直接输入" class="form-control description" cols="60"></textarea> 
+					</div>
+					<label class="control-label">*如果无需退款无需填写</label>
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">微信支付apiclient_key.pem</label>
+					<div class="col-xs-12 col-sm-4">
+						<textarea style="height:220px;"  name="apiclient_key" placeholder="为保证安全性, 不显示证书内容. 若要修改, 请直接输入" class="form-control description" cols="60"></textarea> 
+					</div>
+					<label class="control-label">*如果无需退款无需填写</label>
+				</div>
+				
+				{/if}
+				{if $dos == 'pian'}
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">骗审开启</label>
+					<div class="col-xs-12 col-sm-4">
+						<select id="pian" name="set[pian]" class="form-control" >
+								<option value="">请选择</option>
+								<option value="1" {if intval($row['pian']) == 1}selected="selected"{/if}>开启</option>
+								<option value="2" {if intval($row['pian']) == 2}selected="selected"{/if}>关闭</option>
+							</select>
+					</div>
+					<label class="control-label"></label>
+				</div>
+				{/if}
+				<div class="form-group">
+					<div class="col-xs-12 col-sm-9 col-md-10 col-lg-10 col-sm-offset-3 col-md-offset-2 col-lg-offset-2">
+						<input name="submit" type="submit" value="提交" class="btn btn-primary" />
+						<input type="hidden" name="token" value="{$_W['token']}" />
+					</div>
+				</div>
+			</div>
+		</div>
+	</form>
+</div>
+
+
+{/if} <!-- end of create -->
+<script type="text/javascript">
+$(document).ready(function(){
+	$("#frame-0").show();
+	$("#yframe-0").addClass("wyactive");
+});
+</script>
+{template 'public/footer'}

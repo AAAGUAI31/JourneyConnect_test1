@@ -1,0 +1,12 @@
+	<script type="text/javascript">
+		require(['bootstrap']);
+		$('.js-clip').each(function(){
+			util.clip(this, $(this).attr('data-url'));
+		});
+	</script>
+	{template 'common/footer'}
+<style type="text/css">
+.footer{background-color:rgba(0,0,0,0);color:#333}
+</style>
+</body>
+</html>

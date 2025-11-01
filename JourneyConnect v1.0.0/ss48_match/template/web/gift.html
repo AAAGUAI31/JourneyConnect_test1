@@ -1,0 +1,427 @@
+{template 'public/header'}
+{template 'public/comhead'}
+
+{if $op == 'addact'}
+<div class="main">
+	<form action="{php echo $this->createWebUrl('gift', array('op'=>'addact', 'id'=>$id));}" method="post" class="form-horizontal form" id="form">
+		<div class="panel panel-default">
+			<div class="panel-heading">当前位置：添加/修改活动</div>
+			<div class="panel-body">
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label"><span style="color:red">*</span>图片</label>
+					<div class="col-xs-12 col-sm-4">
+						{php echo tpl_form_field_image('focus[cover_img]', $rs['cover_img']);}
+						
+					</div>
+					<label class="control-label">建议尺寸：300 * 80</label>
+				</div>
+				
+			
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">名称</label>
+					<div class="col-xs-12 col-sm-4">
+						<input type="text" name="focus[title]" id="title" class="form-control" value="{$rs['title']}" />
+					</div>
+				</div>
+				
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">非会员参与价格</label>
+					<div class="col-xs-12 col-sm-4">
+						<input type="text" name="focus[price]" class="form-control" value="{$rs['price']}" />
+					</div>
+					<label class="control-label"> 0为免费</label>
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">会员参与价格</label>
+					<div class="col-xs-12 col-sm-4">
+						<input type="text" name="focus[vip_price]" class="form-control" value="{$rs['vip_price']}" />
+					</div>
+					<label class="control-label"> 0为免费</label>
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">限制人数</label>
+					<div class="col-xs-12 col-sm-4">
+						<input type="text" name="focus[act_nums]" class="form-control" value="{$rs['act_nums']}" />
+					</div>
+					<label class="control-label"> 人</label>
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">开始时间</label>
+					<div class="col-xs-12 col-sm-4">
+						{php echo tpl_form_field_date('focus[starttime]', $rs['starttime'])}
+					</div>
+					<label class="control-label"> </label>
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">结束时间</label>
+					<div class="col-xs-12 col-sm-4">
+						{php echo tpl_form_field_date('focus[endtime]', $rs['endtime'])}
+					</div>
+					<label class="control-label"> </label>
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">活动地址</label>
+					<div class="col-xs-12 col-sm-4">
+						<input type="text" name="focus[address]" id="address" class="form-control" value="{$rs['address']}" />
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">活动详情</label>
+					<div class="col-xs-12 col-sm-4">
+						{php echo tpl_ueditor('focus[content]' , $rs['content']);} 
+					</div>
+					<label class="control-label"> </label>
+				</div>
+				<div class="form-group">
+					<div class="col-xs-12 col-sm-9 col-md-10 col-lg-10 col-sm-offset-3 col-md-offset-2 col-lg-offset-2">
+						<input name="submit" type="submit" value="提交" class="btn btn-primary" />
+						<input type="hidden" name="token" value="{$_W['token']}" />
+					</div>
+				</div>
+			</div>
+		</div>
+	</form>
+</div>
+
+<script>
+require(['jquery', 'util'], function($, util){
+	$(function(){
+		$('#form').submit(function(){
+			var result = true;
+			if($('input[name="focus[cover_img]"]').val() == ''){
+				util.message('请上传活动图片');
+				return false;
+			}
+			if($('#title').val() == ''){
+				util.message('请填写名称');
+				return false;
+			}
+			return result;
+		});
+	});
+});
+</script>
+{/if}
+{if $op == 'activity'}
+<div class="main">
+	<form action="" method="post" class="form-horizontal form" id="form">
+		<div class="panel panel-default">
+			<div class="panel-heading">当前位置：活动管理 </div>
+			<div class="panel-body">
+				<div class="table-responsive panel-body">
+					<table class="table table-hover" style="min-width: 300px;">
+						<thead class="navbar-inner">
+							<tr>
+						
+								<th style="width:80px;">id</th>
+                                <th style="width:80px;">图片</th>
+                                 <th style="width:80px;">名称</th>
+                                <th style="width:80px;">开始时间</th>
+                                <th style="width:80px;">结束时间</th>
+                                <th style="width:80px;">参与人数</th>
+                                <th style="width:80px;">状态</th>
+								<th style="width:80px;">操作</th>
+								<th></th>
+							</tr>
+						</thead>
+						<tbody>
+							{loop $list $key $item}
+							<tr>
+								
+                           
+								<td  style="width:360px">
+									{$item['id']}
+								</td>
+                                <td  style="width:360px">
+									<img src="{php echo $this->getImg($item['cover_img'])}"  width="50" height="50">
+								</td>
+								<td  style="width:360px">
+									{$item['title']}
+								</td>
+								<td  style="width:360px">
+									{$item['starttime1']}
+								</td>
+								<td  style="width:360px">
+									{$item['endtime1']}
+								</td>
+								<td  style="width:160px">
+									{$item['nums']}
+								</td>
+								<td  style="width:360px">
+									{$item['state']}
+									
+								</td>
+								<td class="" style="width:360px">
+									<a onclick="if(!confirm('删除后将不可恢复,确定删除吗?')) return false;" href="{php echo $this->createWebUrl('gift', array('op'=>'actdelete', 'id'=>$item['id']));}" class="btn btn-default btn-danger" data-toggle="tooltip" data-placement="top" title="" data-original-title="删除"><i class="fa fa-times"></i> 
+                                    </a>
+                                    &nbsp;
+                           
+                                    
+                                    <a href="{php echo $this->createWebUrl('gift', array('op'=>'addact', 'id'=>$item['id']));}" class="btn btn-default">修改</a>
+                                    &nbsp;
+                                    <a href="{php echo $this->createWebUrl('gift', array('op'=>'joinact', 'id'=>$item['id']));}" class="btn btn-default">参与人数</a>
+								</td>
+							
+							</tr>
+							{/loop}
+							{if empty($list)}
+							<tr>
+								<td colspan="4">
+									尚未添加
+								</td>
+							</tr>
+							{/if}
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</form>
+</div>
+
+
+
+{/if}
+{if $op == 'joinact'}
+<div class="main">
+	<div class="panel panel-info">
+		<div class="panel-heading">筛选</div>
+		<div class="panel-body">
+			<form action="{php echo $this->createWebUrl('gift', array('op'=>'joinact'));}" method="get" class="form-horizontal" role="form">
+				<input type="hidden" name="c" value="{$_GPC['c']}">
+				<input type="hidden" name="a" value="{$_GPC['a']}">
+				<input type="hidden" name="do" value="{$_GPC['do']}">
+				<input type="hidden" name="m" value="{$_GPC['m']}">
+				<input type="hidden" name="op" value="{$op}">
+				<input type="hidden" name="id" value="{$id}">
+					<div class="form-group">
+						<label class="col-xs-12 col-sm-2 col-md-2 col-lg-1 control-label">关键字</label>
+						<div class="col-xs-12 col-sm-8 col-md-8 col-lg-6">
+							<input class="form-control" name="title" id="title" type="text" value="{$_GPC['title']}" placeholder="用户名">
+						</div>
+					</div>
+					
+					
+					<div class="form-group">
+						
+						<div class="col-xs-12 col-sm-2 col-md-1 col-lg-1">
+							<button class="btn btn-default"><i class="fa fa-search"></i> 搜索</button>
+						</div>
+					</div>
+				</form>
+			</div>
+		</div>
+	<form action="" method="post" class="form-horizontal form" id="form">
+		<div class="panel panel-default">
+			<div class="panel-heading">{$act['title']}  活动报名</div>
+			<div class="panel-body">
+				<div class="table-responsive panel-body">
+					<table class="table table-hover" style="min-width: 300px;">
+						<thead class="navbar-inner">
+							<tr>
+								<th style="width:120px;">id</th>
+								<th style="width:120px;">用户</th>
+								<th style="width:80px;">头像</th>
+								<th style="width:80px;">性别</th>
+								<th style="width:180px;">真实姓名</th>
+								<th style="width:180px;">电话</th>
+								<th style="width:180px;">地址</th>
+
+								<th style="width:80px;">报名时间</th>
+	
+								
+								<th style="width:80px;">操作</th>
+								<th></th>
+							</tr>
+						</thead>
+						<tbody>
+							{loop $list  $key $item}
+							<tr>
+								<td>{$item['id']}</td>
+								<td class="text-left" style="width:360px">
+									
+									{$item['nickname']}
+								</td>
+                           		<td class="text-left" style="width:360px">
+									
+									<img src="{$item['avatar']}" width="100" height="80"/>
+								</td>	
+								<td style="width:360px">
+									{php echo $item['gender'] ==2 ? '女':'男'}
+								</td>
+								<td class="text-left" style="width:160px">
+									
+									{$item['uname']} 
+								</td>
+								<td class="text-left" style="width:260px">
+									
+									{if $item['mobile']}{$item['mobile']} {php echo $item['mbind'] ? '已核实' : '未验证'} {/if}
+								</td>
+								<td class="text-left" style="width:160px">
+									
+									{$item['address']} 
+								</td>
+								
+                                <td style="width:360px">
+									{php echo date('Y-m-d H:i:s' , $item['addtime'])} 
+								</td>
+								
+								
+								<td class="" style="width:360px">
+									---
+								</td>
+							
+							</tr>
+							{/loop}
+							{if empty($list )}
+							<tr>
+								<td colspan="4">
+									暂无记录
+								</td>
+							</tr>
+							{/if}
+						</tbody>
+					</table>
+					{$pager}
+				</div>
+			</div>
+		</div>
+	</form>
+</div>
+
+
+{/if}
+{if $op == 'giftlist'}
+<div class="main">
+	<form action="" method="post" class="form-horizontal form" id="form">
+		<div class="panel panel-default">
+			<div class="panel-heading">当前位置：礼物管理 </div>
+			<div class="panel-body">
+				<div class="table-responsive panel-body">
+					<table class="table table-hover" style="min-width: 300px;">
+						<thead class="navbar-inner">
+							<tr>
+						
+								<th style="width:80px;">id</th>
+                                <th style="width:80px;">图片</th>
+                                 <th style="width:80px;">名称</th>
+                                <th style="width:80px;">金币</th>
+								<th style="width:80px;">操作</th>
+								<th></th>
+							</tr>
+						</thead>
+						<tbody>
+							{loop $list $key $item}
+							<tr>
+								
+                           
+								<td  style="width:360px">
+									{$item['id']}
+								</td>
+                                <td  style="width:360px">
+									<img src="{php echo $this->getImg($item['giftIcon'])}"  width="50" height="50">
+								</td>
+								<td  style="width:360px">
+									{$item['giftName']}
+								</td>
+								<td  style="width:360px">
+									{$item['price']}
+								</td>
+								
+								<td class="" style="width:360px">
+									<a onclick="if(!confirm('删除后将不可恢复,确定删除吗?')) return false;" href="{php echo $this->createWebUrl('gift', array('op'=>'giftdelete', 'id'=>$item['id']));}" class="btn btn-default btn-danger" data-toggle="tooltip" data-placement="top" title="" data-original-title="删除"><i class="fa fa-times"></i> 
+                                    </a>
+                                    &nbsp;
+                           
+                                    
+                                    <a href="{php echo $this->createWebUrl('gift', array('op'=>'giftcreate', 'id'=>$item['id']));}" class="btn btn-default">修改</a>
+                                   
+								</td>
+							
+							</tr>
+							{/loop}
+							{if empty($list)}
+							<tr>
+								<td colspan="4">
+									尚未添加
+								</td>
+							</tr>
+							{/if}
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</form>
+</div>
+
+
+
+{/if} <!-- end of display -->
+
+{if $op == 'giftcreate'}
+<div class="main">
+	<form action="{php echo $this->createWebUrl('gift', array('op'=>'giftcreate', 'id'=>$id));}" method="post" class="form-horizontal form" id="form">
+		<div class="panel panel-default">
+			<div class="panel-heading">当前位置：添加/修改礼物 </div>
+			<div class="panel-body">
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label"><span style="color:red">*</span>图片</label>
+					<div class="col-xs-12 col-sm-4">
+						{php echo tpl_form_field_image('focus[giftIcon]', $rs['giftIcon']);}
+						
+					</div>
+					<label class="control-label">建议尺寸：100 * 80</label>
+				</div>
+				
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">金币</label>
+					<div class="col-xs-12 col-sm-4">
+						<input type="text" name="focus[price]" class="form-control" value="{$rs['price']}" />
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label">名称</label>
+					<div class="col-xs-12 col-sm-4">
+						<input type="text" name="focus[giftName]" class="form-control" value="{$rs['giftName']}" />
+					</div>
+				</div>
+				
+				
+				
+				
+				<div class="form-group">
+					<div class="col-xs-12 col-sm-9 col-md-10 col-lg-10 col-sm-offset-3 col-md-offset-2 col-lg-offset-2">
+						<input name="submit" type="submit" value="提交" class="btn btn-primary" />
+						<input type="hidden" name="token" value="{$_W['token']}" />
+					</div>
+				</div>
+			</div>
+		</div>
+	</form>
+</div>
+
+<script>
+require(['jquery', 'util'], function($, util){
+	$(function(){
+		$('#form').submit(function(){
+			var result = true;
+			if($('input[name="focus[giftIcon]"]').val() == ''){
+				util.message('请上传礼图片');
+				return false;
+			}
+			return result;
+		});
+	});
+});
+</script>
+{/if} <!-- end of create -->
+
+
+<script type="text/javascript">
+$(document).ready(function(){
+	$("#frame-4").show();
+	$("#yframe-4").addClass("wyactive");
+});
+</script>
+{template 'public/footer'}
